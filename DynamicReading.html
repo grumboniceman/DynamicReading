@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dynamic reading</title>
+  <style>
+    /* Reset and base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+      font-family: sans-serif;
+      overflow: hidden;
+    }
+
+    /* Animated gradient background */
+    body {
+      background: linear-gradient(-45deg, #1e3c72, #2a5298, #1e3c72, #000428);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Canvas for particles */
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    /* Content container */
+    .content {
+      position: relative;
+      z-index: 1;
+      color: white;
+      text-align: center;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 0.5em;
+    }
+
+    h2 {
+      font-size: 2em;
+      margin: 0.8em 0 0.3em;
+    }
+
+    p {
+      font-size: 1.2em;
+      opacity: 0.8;
+      font-style: italic;
+    }
+
+    /* Link styled as a button */
+    .theme-button {
+      display: inline-block;
+      margin-top: 1.5em;
+      padding: 0.75em 2em;
+      font-size: 1em;
+      color: #ffffff;
+      text-decoration: none;
+      background: transparent;
+      border: 2px solid #ffffff;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    .theme-button:hover {
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+      transform: scale(1.05);
+    }
+
+    a {
+      color: whitesmoke;
+    }
+
+    a.glow-link {
+  color: white;
+  text-decoration: none;
+  transition: text-shadow 0.3s ease, color 0.3s ease;
+}
+
+a.glow-link:hover {
+  text-shadow: 0 0 5px white, 0 0 10px white, 0 0 15px white;
+  color: white; /* Keep color consistent if needed */
+}
+
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <div class="content">
+    <h1>Welcome</h1>
+    <p>This is a website made by me.</p>
+    <p>It was a long time ago coding.</p> <br>
+    <p>I'm sorry by the way that this website is in English,</p>
+    <h2>Why?</h2>
+    <p>It is because I am not that good at coding in Swedish.</p>
+    <h1>WARNING before using any of these sites please install the following extensions/tillägg</h1> <br>
+    <p>---Ublock origin lite---</p>
+    <p>also install this one👇</p>
+    <a href="https://getadblock.com/sv/" class="glow-link">click here</a> <br>
+    <a href="https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh" class="glow-link">Here's the link for Ublock origin lite</a> <br>
+
+    <!-- Styled link -->
+    <a href="DR-home.html" class="theme-button">Home</a>
+  </div>
+
+  <script>
+    // Particle background using canvas
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particlesArray;
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initParticles();
+    });
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 1;
+        this.speedX = Math.random() * 1 - 0.5;
+        this.speedY = Math.random() * 1 - 0.5;
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+
+      draw() {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particlesArray = [];
+      for (let i = 0; i < 100; i++) {
+        particlesArray.push(new Particle());
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particlesArray.forEach(particle => {
+        particle.update();
+        particle.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    initParticles();
+    animateParticles();
+  </script>
+</body>
+</html>
